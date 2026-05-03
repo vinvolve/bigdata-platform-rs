@@ -1,0 +1,10 @@
+[package]
+name = "query-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio.workspace = true
+ballista.workspace = true
+datafusion.workspace = true
+shared-core = { path = "../shared-core" }

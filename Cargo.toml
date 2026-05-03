@@ -1,0 +1,31 @@
+[workspace]
+members = [
+    "ingestion-service",
+    "query-server",
+    "shared-core"
+]
+resolver = "2"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+datafusion = "53.1.0" 
+ballista = "52.0.0"
+deltalake = { version = "0.32.1", features = ["datafusion", "s3"] }
+arrow = "58.2.0"
+
+[patch.crates-io]
+# Force all crates to use the same Arrow version to avoid RecordBatch type mismatches
+arrow = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-arith = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-array = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-buffer = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-cast = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-csv = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-data = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-ipc = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-json = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-ord = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-row = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-schema = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-select = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }
+arrow-string = { git = "https://github.com/apache/arrow-rs", tag = "58.2.0" }

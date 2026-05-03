@@ -1,0 +1,10 @@
+[package]
+name = "ingestion-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio.workspace = true
+deltalake.workspace = true
+datafusion.workspace = true
+shared-core = { path = "../shared-core" }
