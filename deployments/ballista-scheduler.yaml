@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ballista-scheduler
+spec:
+  selector:
+    app: ballista-scheduler
+  ports:
+    # Executors only need to expose their data flight port
+    - name: bind-port
+      port: 50050
+      targetPort: 50050
+    - name: ui
+      port: 28082 
+      targetPort: 28082
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ballista-scheduler
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ballista-scheduler
+  template:
+    metadata:
+      labels:
+        app: ballista-scheduler
+    spec:
+      containers:
+      - name: ballista-scheduler
+        # Updated to the executor image
+        image: ghcr.io/apache/datafusion-ballista-scheduler:52.0.0
+        # Properly separated arguments
+        args:
+        - "--bind-port"
+        - "50050"
+        ports:
+        - containerPort: 50050
+          name: bind-port
+        - containerPort: 28082
+          name: ui
+        # Recommended: Add resources based on your node capacity
+        # resources:
+        #   requests:
+        #     memory: "2Gi"
+        #     cpu: "1000m"
+        #   limits:
+        #     memory: "4Gi"
+        #     cpu: "2000m

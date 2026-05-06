@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ballista-executor
+spec:
+  selector:
+    app: ballista-executor
+  ports:
+    # Executors only need to expose their data flight port
+    - name: bind-port
+      port: 50051
+      targetPort: 50051
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ballista-executor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ballista-executor
+  template:
+    metadata:
+      labels:
+        app: ballista-executor
+    spec:
+      containers:
+      - name: ballista-executor
+        # Updated to the executor image
+        image: ghcr.io/apache/datafusion-ballista-executor:52.0.0
+        # Properly separated arguments
+        args:
+        - "--scheduler-host"
+        - "ballista-scheduler"
+        - "--scheduler-port"
+        - "50050"
+        - "--bind-port"
+        - "50051"
+        - "--concurrent-tasks"
+        - "4"
+        env:
+        # Note: Consider moving these to a K8s Secret for production
+        - name: AWS_ACCESS_KEY_ID
+          value: "admin"
+        - name: AWS_SECRET_ACCESS_KEY
+          value: "password"
+        - name: AWS_ENDPOINT_URL
+          value: "http://192.168.49.2:30595" 
+        ports:
+        - containerPort: 50051
+          name: flight
+        # Recommended: Add resources based on your node capacity
+        # resources:
+        #   requests:
+        #     memory: "2Gi"
+        #     cpu: "1000m"
+        #   limits:
+        #     memory: "4Gi"
+        #     cpu: "2000m"

@@ -31,9 +31,9 @@ services:
       - ballista-scheduler
       - minio
     command: [
-      "/executor",
       "--scheduler-host", "ballista-scheduler",
       "--scheduler-port", "50050",
       "--bind-port", "50051",
       "--concurrent-tasks", "4"
     ]
+   ]
